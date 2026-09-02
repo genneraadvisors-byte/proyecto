@@ -104,4 +104,11 @@ export interface AuditReport {
   auditoriaGeneradaEn: string;
 }
 
-export type ViewType = 'dashboard' | 'advisors' | 'boardroom' | 'kanban' | 'agents-lab';
+export type ViewType = 
+  | 'landing' 
+  | 'dashboard' 
+  | 'advisors' 
+  | 'live-meeting' 
+  | 'minute-view' 
+  | 'kanban' 
+  | 'agents-lab';

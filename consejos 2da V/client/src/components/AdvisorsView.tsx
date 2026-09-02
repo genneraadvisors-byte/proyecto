@@ -1,19 +1,23 @@
 import React, { useState } from 'react';
-import { Consejero, AdvisorTier } from '../types';
+import { Consejero, AdvisorTier, Certificado } from '../types';
 
 interface AdvisorsViewProps {
   consejeros: Consejero[];
+  certificados: Certificado[];
   onOpenInvite: () => void;
   onEmitCertificate: (consejeroId: string) => void;
   onViewCertificate: (consejero: Consejero) => void;
+  onViewSpecificCertificate: (cert: Certificado) => void;
   onDeleteConsejero: (id: string) => void;
 }
 
 export const AdvisorsView: React.FC<AdvisorsViewProps> = ({
   consejeros,
+  certificados,
   onOpenInvite,
   onEmitCertificate,
   onViewCertificate,
+  onViewSpecificCertificate,
   onDeleteConsejero
 }) => {
   const [filter, setFilter] = useState<'ALL' | AdvisorTier>('ALL');
@@ -24,14 +28,14 @@ export const AdvisorsView: React.FC<AdvisorsViewProps> = ({
   });
 
   return (
-    <div className="advisors-wrapper" id="advisors-directory-view">
+    <div className="advisors-wrapper" id="view-advisors">
       {/* Header */}
       <div className="section-header">
         <div>
-          <div className="badge badge-gold" style={{ marginBottom: '0.5rem' }}>GOBIERNO CORPORATIVO</div>
-          <h2 className="section-title">Directorio de Altos Directivos C-Suite</h2>
+          <div className="badge badge-gold" style={{ marginBottom: '0.5rem' }}>RED DE ALTOS DIRECTIVOS C-SUITE</div>
+          <h2 className="section-title">Consejeros Asignados & Programa de Reconocimiento</h2>
           <p className="section-desc">
-            Mentores y Consejeros Independientes que aportan rigor, estrategia y gobernanza a la PYME.
+            Gestión de mentores Pro-Bono y remunerados, emisión de certificados y publicaciones automáticas en LinkedIn.
           </p>
         </div>
 
@@ -65,7 +69,7 @@ export const AdvisorsView: React.FC<AdvisorsViewProps> = ({
       </div>
 
       {/* Grid of Advisors */}
-      <div className="advisor-grid">
+      <div className="advisor-grid" style={{ marginBottom: '3.5rem' }}>
         {filtered.map(consejero => {
           const initials = consejero.nombre_completo
             .split(' ')
@@ -162,10 +166,9 @@ export const AdvisorsView: React.FC<AdvisorsViewProps> = ({
                   <button
                     className="btn btn-outline btn-sm"
                     onClick={() => {
-                      // Add advisory session test
                       consejero.total_asesorias_completadas += 1;
                     }}
-                    title="Simular registro de asistencia a junta de consejo"
+                    title="Registrar asesoría estratégica completada"
                   >
                     + Registrar Sesión
                   </button>
@@ -174,6 +177,61 @@ export const AdvisorsView: React.FC<AdvisorsViewProps> = ({
             </div>
           );
         })}
+      </div>
+
+      {/* Section from V1: Certificados de Liderazgo Social Emitidos */}
+      <div>
+        <div style={{ marginBottom: '1.25rem' }}>
+          <h3 style={{ fontSize: '1.4rem', marginBottom: '0.35rem' }}>
+            🏆 Certificados de Liderazgo Social Emitidos (Hito de 5 Asesorías)
+          </h3>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+            Credenciales criptográficas inmutables extendidas a directivos por su entrega social y estratégica.
+          </p>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+          {certificados.map(cert => (
+            <div
+              key={cert.id}
+              className="glass-panel"
+              style={{ padding: '1.25rem 1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', borderLeft: '4px solid var(--gold-500)' }}
+            >
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem' }}>
+                  <span className="badge badge-gold">SELLADO & VÁLIDO</span>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    Folio: <strong style={{ color: '#fff', fontFamily: 'var(--font-mono)' }}>{cert.folio_credencial}</strong>
+                  </span>
+                </div>
+                <h4 style={{ fontSize: '1.15rem', color: 'var(--gold-300)', marginBottom: '0.25rem' }}>
+                  {cert.consejero_nombre}
+                </h4>
+                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)' }}>
+                  Hash: {cert.codigo_verificacion_hash}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                  Emitido: {new Date(cert.fecha_emision).toLocaleDateString('es-MX')}
+                </span>
+                <button
+                  className="btn btn-gold btn-sm"
+                  onClick={() => onViewSpecificCertificate(cert)}
+                >
+                  Ver Diploma 📜
+                </button>
+              </div>
+            </div>
+          ))}
+
+          {certificados.length === 0 && (
+            <div className="glass-panel" style={{ padding: '2rem', textAlign: 'center', color: 'var(--text-muted)' }}>
+              No se han emitido certificados aún. Los directivos que alcancen 5 asesorías podrán recibir su credencial oficial aquí.
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

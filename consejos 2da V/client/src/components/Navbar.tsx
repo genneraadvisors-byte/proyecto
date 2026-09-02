@@ -20,7 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     <nav className="navbar" id="top-navigation">
       <div className="app-container nav-inner">
         {/* Brand */}
-        <div className="brand-area" onClick={() => onNavigate('dashboard')} id="brand-logo-btn">
+        <div className="brand-area" onClick={() => onNavigate('landing')} id="brand-logo-btn">
           <div className="brand-badge">
             <svg viewBox="0 0 24 24">
               <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
@@ -32,8 +32,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* View Tabs */}
+        {/* Nav Tabs */}
         <div className="nav-tabs" role="tablist">
+          <button
+            className={`nav-tab-btn ${currentView === 'landing' ? 'active' : ''}`}
+            onClick={() => onNavigate('landing')}
+            id="tab-landing"
+          >
+            🌟 Inicio
+          </button>
           <button
             className={`nav-tab-btn ${currentView === 'dashboard' ? 'active' : ''}`}
             onClick={() => onNavigate('dashboard')}
@@ -49,25 +56,25 @@ export const Navbar: React.FC<NavbarProps> = ({
             👔 Altos Directivos
           </button>
           <button
-            className={`nav-tab-btn ${currentView === 'boardroom' ? 'active' : ''}`}
-            onClick={() => onNavigate('boardroom')}
-            id="tab-boardroom"
+            className={`nav-tab-btn ${currentView === 'live-meeting' ? 'active' : ''}`}
+            onClick={() => onNavigate('live-meeting')}
+            id="tab-live-meeting"
           >
-            📹 Sala de Juntas
+            🔴 Sesión en Vivo
           </button>
           <button
             className={`nav-tab-btn ${currentView === 'kanban' ? 'active' : ''}`}
             onClick={() => onNavigate('kanban')}
             id="tab-kanban"
           >
-            📋 Acuerdos & Kanban
+            📋 Matriz Kanban
           </button>
           <button
             className={`nav-tab-btn ${currentView === 'agents-lab' ? 'active' : ''}`}
             onClick={() => onNavigate('agents-lab')}
             id="tab-agents-lab"
           >
-            🤖 Lab de Agentes IA
+            🤖 Lab Agentes
           </button>
         </div>
 

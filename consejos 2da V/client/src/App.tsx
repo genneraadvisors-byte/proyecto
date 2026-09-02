@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
+import { LandingView } from './components/LandingView';
 import { DashboardView } from './components/DashboardView';
 import { AdvisorsView } from './components/AdvisorsView';
-import { BoardroomView } from './components/BoardroomView';
+import { LiveMeetingView } from './components/LiveMeetingView';
+import { MinuteView } from './components/MinuteView';
 import { KanbanView } from './components/KanbanView';
 import { AgentLabView } from './components/AgentLabView';
 import { ScheduleModal, InviteModal, CertificateModal } from './components/Modals';
@@ -25,7 +27,7 @@ interface ToastItem {
 }
 
 export const App: React.FC = () => {
-  const [currentView, setCurrentView] = useState<ViewType>('dashboard');
+  const [currentView, setCurrentView] = useState<ViewType>('landing');
   const [isOnline, setIsOnline] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -37,7 +39,7 @@ export const App: React.FC = () => {
   const [certificados, setCertificados] = useState<Certificado[]>([]);
 
   // Selection & Modals
-  const [selectedJunta, setSelectedJunta] = useState<Junta | null>(null);
+  const [activeJunta, setActiveJunta] = useState<Junta | null>(null);
   const [isScheduleOpen, setIsScheduleOpen] = useState(false);
   const [isInviteOpen, setIsInviteOpen] = useState(false);
   const [activeCertificate, setActiveCertificate] = useState<Certificado | null>(null);
@@ -53,7 +55,7 @@ export const App: React.FC = () => {
     }, 4000);
   };
 
-  // Load all application data
+  // Load data
   const loadData = async () => {
     try {
       const health = await api.checkHealth();
@@ -72,8 +74,8 @@ export const App: React.FC = () => {
       setJuntas(j);
       setCompromisos(acts);
       setCertificados(certs);
-      if (j.length > 0 && !selectedJunta) {
-        setSelectedJunta(j[0]);
+      if (j.length > 0 && !activeJunta) {
+        setActiveJunta(j[0]);
       }
     } catch (err) {
       console.error('Error loading data', err);
@@ -94,7 +96,7 @@ export const App: React.FC = () => {
   // Update Plan
   const handleUpdatePlan = async (plan: PlanType) => {
     try {
-      const updated = await api.updateEmpresa({ plan_activo: plan });
+      await api.updateEmpresa({ plan_activo: plan });
       await loadData();
       showToast(`Plan actualizado a: ${plan === 'BASIC_1' ? 'Básico (1 Consejero)' : (plan === 'GROWTH_3' ? 'Crecimiento (3 Consejeros)' : 'Consolidación (5 Consejeros)')}`);
     } catch (e) {
@@ -102,12 +104,18 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleSelectPlanAndGo = async (plan: PlanType) => {
+    await handleUpdatePlan(plan);
+    setCurrentView('dashboard');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Schedule Meeting
   const handleScheduleMeeting = async (data: Partial<Junta>) => {
     try {
       const nueva = await api.addJunta(data);
       await loadData();
-      setSelectedJunta(nueva);
+      setActiveJunta(nueva);
       showToast('Sesión de consejo agendada correctamente');
     } catch (e) {
       showToast('Error al agendar junta', 'error');
@@ -119,7 +127,7 @@ export const App: React.FC = () => {
     try {
       await api.addConsejero(data);
       await loadData();
-      showToast(`Consejero ${data.nombre_completo} incorporado con éxito`);
+      showToast(`Consejero ${data.nombre_completo} incorporado`);
     } catch (e: any) {
       showToast(e.message || 'Error al invitar consejero', 'error');
     }
@@ -149,7 +157,6 @@ export const App: React.FC = () => {
     }
   };
 
-  // View Certificate
   const handleViewCertificate = (consejero: Consejero) => {
     const cert = certificados.find(c => c.consejero_id === consejero.id);
     if (cert) {
@@ -192,20 +199,35 @@ export const App: React.FC = () => {
     }
   };
 
-  // Generate Minute with Secretary AI Agent
-  const handleGenerateMinute = async (juntaId: string, transcript: string) => {
+  // Live Meeting Simulator -> Flujo B (Minuta con IA)
+  const handleStartLiveMeeting = (junta: Junta | null) => {
+    setActiveJunta(junta || juntas[0] || null);
+    setCurrentView('live-meeting');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleFinishMeetingFlowB = async (juntaId: string, transcript: string) => {
     try {
       const res = await api.callSecretaryAgent(juntaId, transcript);
       await loadData();
-      showToast('Acta protocolaria generada con estándares OECD/CCE');
+      showToast('¡Sesión finalizada y Acta Formal generada con IA!', 'success');
+      // Transition directly to Minute View (Flujo B)
+      setCurrentView('minute-view');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (e) {
-      showToast('Error al redactar acta con Agente Secretario', 'error');
+      showToast('Error al procesar el acta de la sesión', 'error');
     }
+  };
+
+  const handleViewMinute = (junta: Junta) => {
+    setActiveJunta(junta);
+    setCurrentView('minute-view');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <div className="app-root">
-      {/* Top Navbar */}
+      {/* Navigation */}
       <Navbar
         currentView={currentView}
         onNavigate={setCurrentView}
@@ -214,8 +236,15 @@ export const App: React.FC = () => {
         onOpenInvite={() => setIsInviteOpen(true)}
       />
 
-      {/* Main Body */}
+      {/* Main Views */}
       <main className="app-container main-content">
+        {currentView === 'landing' && (
+          <LandingView
+            onNavigate={setCurrentView}
+            onSelectPlan={handleSelectPlanAndGo}
+          />
+        )}
+
         {currentView === 'dashboard' && (
           <DashboardView
             stats={stats}
@@ -223,28 +252,40 @@ export const App: React.FC = () => {
             compromisos={compromisos}
             onUpdatePlan={handleUpdatePlan}
             onNavigate={setCurrentView}
-            onSelectJunta={setSelectedJunta}
+            onSelectJunta={setActiveJunta}
+            onStartLiveMeeting={handleStartLiveMeeting}
+            onViewMinute={handleViewMinute}
+            onUpdateCommitmentStatus={handleUpdateCommitmentStatus}
+            onOpenSchedule={() => setIsScheduleOpen(true)}
           />
         )}
 
         {currentView === 'advisors' && (
           <AdvisorsView
             consejeros={consejeros}
+            certificados={certificados}
             onOpenInvite={() => setIsInviteOpen(true)}
             onEmitCertificate={handleEmitCertificate}
             onViewCertificate={handleViewCertificate}
+            onViewSpecificCertificate={setActiveCertificate}
             onDeleteConsejero={handleDeleteAdvisor}
           />
         )}
 
-        {currentView === 'boardroom' && (
-          <BoardroomView
-            juntas={juntas}
-            selectedJunta={selectedJunta}
+        {currentView === 'live-meeting' && (
+          <LiveMeetingView
+            junta={activeJunta}
             consejeros={consejeros}
-            onSelectJunta={setSelectedJunta}
-            onGenerateMinute={handleGenerateMinute}
-            onOpenSchedule={() => setIsScheduleOpen(true)}
+            onFinishMeeting={handleFinishMeetingFlowB}
+            onBack={() => setCurrentView('dashboard')}
+          />
+        )}
+
+        {currentView === 'minute-view' && (
+          <MinuteView
+            junta={activeJunta}
+            empresa={stats?.empresa || null}
+            onBack={() => setCurrentView('dashboard')}
           />
         )}
 
@@ -282,7 +323,7 @@ export const App: React.FC = () => {
         onClose={() => setActiveCertificate(null)}
       />
 
-      {/* Toasts */}
+      {/* Feedback Toasts */}
       <div className="toast-container">
         {toasts.map(t => (
           <div key={t.id} className="toast">
