@@ -1,0 +1,27 @@
+{
+  "name": "consejos-dinamicos-v2-server",
+  "version": "2.0.0",
+  "description": "Backend REST API para Consejos Dinámicos V2 - Plataforma de Gobierno Corporativo con Agentes IA",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5"
+  },
+  "optionalDependencies": {
+    "sqlite3": "^5.1.7"
+  },
+  "keywords": [
+    "governance",
+    "ai-agents",
+    "express",
+    "sqlite",
+    "api"
+  ],
+  "author": "Gennera Advisors",
+  "license": "MIT"
+}

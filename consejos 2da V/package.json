@@ -1,0 +1,24 @@
+{
+  "name": "consejos-dinamicos-v2",
+  "version": "2.0.0",
+  "description": "Consejos Dinámicos V2 - Plataforma Full-Stack de Gobierno Corporativo con Agentes IA (Node.js/Express + React con TypeScript)",
+  "scripts": {
+    "start": "node server/server.js",
+    "server": "npm --prefix server start",
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "setup": "npm --prefix server install && npm --prefix client install"
+  },
+  "keywords": [
+    "governance",
+    "c-suite",
+    "react",
+    "typescript",
+    "nodejs",
+    "express",
+    "sqlite",
+    "ai-agents"
+  ],
+  "author": "Gennera Advisors",
+  "license": "MIT"
+}
