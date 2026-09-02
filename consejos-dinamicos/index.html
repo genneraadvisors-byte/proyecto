@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Consejos Dinámicos | Gobierno Corporativo con Agentes de IA para PYMEs</title>
+  <meta name="description" content="Plataforma premium de Gobierno Corporativo automatizado para PYMEs y Altos Directivos. Orquestación multi-agente de IA: Reclutador LinkedIn, Secretario de Minutas y Auditor de Compromisos.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f59e0b'><path d='M12 2L1 21h22L12 2zm0 3.8L19.5 19H4.5L12 5.8z'/></svg>">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="brand-logo" onclick="ConsejosApp.navigate('landing')">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+        </div>
+        <div class="brand-name">CONSEJOS <span>DINÁMICOS</span></div>
+      </div>
+
+      <ul class="nav-links">
+        <li><button class="nav-link active" data-view="landing">Inicio</button></li>
+        <li><button class="nav-link" data-view="dashboard">Portal PYME</button></li>
+        <li><button class="nav-link" data-view="advisors">Altos Directivos</button></li>
+        <li><button class="nav-link" data-view="agents-lab">Lab de Agentes IA</button></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-sm" onclick="ConsejosApp.openScheduleModal()">
+          📅 Agendar Junta
+        </button>
+        <button class="btn btn-gold btn-sm" onclick="ConsejosApp.navigate('dashboard')">
+          Acceder al Tablero
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       VIEW 1: LANDING PAGE (PÚBLICA)
+       ========================================================================= -->
+  <main id="view-landing" class="view-section active">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge-wrapper">
+          <span class="badge badge-gold">
+            <span class="pulse-dot amber"></span> Ecosistema Multi-Agente de Gobierno Corporativo
+          </span>
+        </div>
+        <h1 class="hero-title">
+          Profesionaliza tu PYME con <span class="gradient-text">Consejos de Administración</span> Potenciados por IA
+        </h1>
+        <p class="hero-desc">
+          Conecta a tu empresa con Altos Directivos C-Suite, automatiza el ciclo de vida de tus juntas en Google Meet, genera minutas ejecutivas con validez interna y audita compromisos en tiempo real.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="btn btn-gold btn-lg" onclick="ConsejosApp.navigate('dashboard')">
+            Explorar Tablero PYME
+          </button>
+          <button class="btn btn-outline btn-lg" onclick="ConsejosApp.navigate('advisors')">
+            Portal para Altos Directivos
+          </button>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-num gold-text">+94%</span>
+            <span class="stat-label">Cumplimiento de Acuerdos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">3 min</span>
+            <span class="stat-label">Generación de Minuta Formal</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">1, 3 o 5</span>
+            <span class="stat-label">Consejeros Asignados por Plan</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">100%</span>
+            <span class="stat-label">Alineado a Mejores Prácticas</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 AI Agents Showcase -->
+    <section style="padding: 4rem 0;">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="badge badge-blue" style="margin-bottom: 0.5rem;">SISTEMA MULTI-AGENTE AUTÓNOMO</div>
+          <h2 class="section-title">La Tríada de Inteligencia Artificial para tu Consejo</h2>
+          <p class="section-subtitle">Tres agentes especializados orquestados en Antigravity para automatizar todo el ciclo de gobernanza.</p>
+        </div>
+
+        <div class="agent-grid">
+          <!-- Agente Reclutador -->
+          <div class="glass-panel agent-card agent-gold">
+            <div class="agent-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#fbbf24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </div>
+            <div class="badge badge-gold" style="margin-bottom:0.75rem;">Agente 1</div>
+            <h3>Agente Reclutador (LinkedIn)</h3>
+            <p>Captación de Altos Directivos C-Suite, generación de invitaciones dinámicas con token seguro y emisión de certificados de hitos al cumplir 5 asesorías.</p>
+            <ul class="agent-feature-list">
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Match según industria y necesidades PYME</li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Gestión Pro-Bono vs. Mentoría Remunerada</li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Automatización de publicaciones en LinkedIn API</li>
+            </ul>
+          </div>
+
+          <!-- Agente Secretario -->
+          <div class="glass-panel agent-card">
+            <div class="agent-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#60a5fa"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            </div>
+            <div class="badge badge-blue" style="margin-bottom:0.75rem;">Agente 2</div>
+            <h3>Agente Secretario (Minutas)</h3>
+            <p>Procesamiento automatizado de audio y transcripción de Google Meet al finalizar la sesión. Redacción de minuta formal y estructuración legal interna.</p>
+            <ul class="agent-feature-list">
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Extracción de quórum y acuerdos formales</li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Diagnóstico y conclusiones estratégicas CCE/OECD</li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Generación inmediata de PDF ejecutivo imprimible</li>
+            </ul>
+          </div>
+
+          <!-- Agente Auditor -->
+          <div class="glass-panel agent-card agent-emerald">
+            <div class="agent-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#34d399"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+            </div>
+            <div class="badge badge-green" style="margin-bottom:0.75rem;">Agente 3</div>
+            <h3>Agente Auditor (Dashboard)</h3>
+            <p>Auditoría continua de acuerdos. Monitorea compromisos en tiempo real, asigna responsables, evalúa riesgos y previene desviaciones estratégicas.</p>
+            <ul class="agent-feature-list">
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Sincronización en tiempo real (TODO, IN_PROGRESS, DONE)</li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Semáforos de riesgo y alertas a 48h de vencimiento</li>
+              <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Métricas consolidadas de salud de Gobernanza</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plans Section (1, 3 o 5 Consejeros) -->
+    <section style="padding: 4rem 0; background: rgba(10, 15, 29, 0.5);">
+      <div class="container">
+        <div class="section-title-wrap">
+          <div class="badge badge-gold" style="margin-bottom: 0.5rem;">PLANES DE GOBIERNO CORPORATIVO</div>
+          <h2 class="section-title">Elige el Tamaño de tu Consejo Consultivo</h2>
+          <p class="section-subtitle">Estructurado a la medida del estadio de crecimiento y complejidad de tu PYME.</p>
+        </div>
+
+        <div class="plans-grid">
+          <!-- Plan 1 Consejero -->
+          <div class="glass-panel plan-card">
+            <div class="plan-name">Plan Básico</div>
+            <div class="plan-desc">Ideal para PYMEs en fase inicial que buscan su primer consejero independiente.</div>
+            <div class="plan-price">1 <span>Consejero Independiente</span></div>
+            <ul class="plan-features">
+              <li class="included">✓ 1 Sesión de Consejo Bimestral</li>
+              <li class="included">✓ Google Meet con IA Transcriptor</li>
+              <li class="included">✓ Minutas Formales con Agente Secretario</li>
+              <li class="included">✓ Tablero básico de acuerdos</li>
+              <li>✗ Comité de Auditoría Especializado</li>
+            </ul>
+            <button class="btn btn-outline" data-select-plan="BASIC_1">Activar Plan Básico</button>
+          </div>
+
+          <!-- Plan 3 Consejeros (Destacado) -->
+          <div class="glass-panel plan-card featured">
+            <div class="plan-ribbon">Recomendado</div>
+            <div class="plan-name">Plan Crecimiento</div>
+            <div class="plan-desc">El balance perfecto para PYMEs en expansión con necesidades multidisciplinarias.</div>
+            <div class="plan-price">3 <span>Consejeros C-Suite</span></div>
+            <ul class="plan-features">
+              <li class="included">✓ Sesiones Mensuales de Consejo</li>
+              <li class="included">✓ 3 Consejeros (Finanzas, Legal y Estrategia)</li>
+              <li class="included">✓ Tríada completa de Agentes de IA</li>
+              <li class="included">✓ Auditoría Continua & Alertas 48h</li>
+              <li class="included">✓ Certificación de Directivos Pro-Bono</li>
+            </ul>
+            <button class="btn btn-gold" data-select-plan="GROWTH_3">Seleccionar Plan Crecimiento</button>
+          </div>
+
+          <!-- Plan 5 Consejeros -->
+          <div class="glass-panel plan-card">
+            <div class="plan-name">Plan Consolidación</div>
+            <div class="plan-desc">Para empresas medianas que requieren comités especializados de auditoría y riesgos.</div>
+            <div class="plan-price">5 <span>Consejeros de Élite</span></div>
+            <ul class="plan-features">
+              <li class="included">✓ Sesiones Mensuales + Sesiones Extraordinarias</li>
+              <li class="included">✓ 5 Consejeros Multidisciplinarios</li>
+              <li class="included">✓ Comités de Prácticas Societarias y Riesgos</li>
+              <li class="included">✓ Soporte Legal y Compliance OECD</li>
+              <li class="included">✓ Integración total con ERP / API</li>
+            </ul>
+            <button class="btn btn-outline" data-select-plan="ENTERPRISE_5">Activar Plan Consolidación</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       VIEW 2: PORTAL Y DASHBOARD PYME (PRIVADO)
+       ========================================================================= -->
+  <section id="view-dashboard" class="view-section">
+    <div class="app-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-brand-box">
+          <div class="sidebar-company-name">Gennera Advisory & Tech</div>
+          <div class="sidebar-plan-tag">
+            <span class="pulse-dot amber"></span>
+            <span id="sidebar-plan-label">Plan Crecimiento (3 Consejeros)</span>
+          </div>
+        </div>
+
+        <ul class="sidebar-menu">
+          <li>
+            <button class="sidebar-btn active" data-view="dashboard">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+              Resumen General
+            </button>
+          </li>
+          <li>
+            <button class="sidebar-btn" data-view="advisors">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+              Consejeros Asignados
+            </button>
+          </li>
+          <li>
+            <button class="sidebar-btn" onclick="ConsejosApp.openScheduleModal()">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+              Agendar Nueva Junta
+            </button>
+          </li>
+          <li>
+            <button class="sidebar-btn" data-view="agents-lab">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4V5.72A2 2 0 0 1 10 4a2 2 0 0 1 2-2M7.5 11.5A1.5 1.5 0 0 0 6 13a1.5 1.5 0 0 0 1.5 1.5A1.5 1.5 0 0 0 9 13a1.5 1.5 0 0 0-1.5-1.5m9 0a1.5 1.5 0 0 0-1.5 1.5 1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 0 1.5-1.5 1.5 1.5 0 0 0-1.5-1.5M12 16a2.5 2.5 0 0 0-2.5 2.5h5A2.5 2.5 0 0 0 12 16z"/></svg>
+              Orquestación Agentes
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="main-content">
+        <div class="dashboard-header">
+          <div class="header-title-wrap">
+            <h2>Tablero de Gobierno Corporativo</h2>
+            <p>Monitoreo en tiempo real de juntas, acuerdos y efectividad del consejo.</p>
+          </div>
+          <div style="display:flex; gap:0.75rem;">
+            <button class="btn btn-outline btn-sm" onclick="ConsejosApp.openScheduleModal()">
+              📅 Agendar Junta
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="ConsejosApp.startLiveMeeting('j-2026-01')">
+              ▶ Simular Junta en Vivo
+            </button>
+          </div>
+        </div>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <div class="glass-panel metric-card">
+            <div class="metric-top">
+              <span class="metric-title">Índice Cumplimiento</span>
+              <div class="metric-icon" style="color:var(--emerald);">📈</div>
+            </div>
+            <div class="metric-val" id="metric-compliance">100%</div>
+            <div class="metric-detail">Acuerdos ejecutados a tiempo</div>
+          </div>
+
+          <div class="glass-panel metric-card">
+            <div class="metric-top">
+              <span class="metric-title">Compromisos Resueltos</span>
+              <div class="metric-icon" style="color:var(--primary);">✓</div>
+            </div>
+            <div class="metric-val" id="metric-completed">1</div>
+            <div class="metric-detail">Tareas auditadas con éxito</div>
+          </div>
+
+          <div class="glass-panel metric-card">
+            <div class="metric-top">
+              <span class="metric-title">En Seguimiento</span>
+              <div class="metric-icon" style="color:var(--gold);">⏳</div>
+            </div>
+            <div class="metric-val" id="metric-pending">2</div>
+            <div class="metric-detail">Acciones activas en curso</div>
+          </div>
+
+          <div class="glass-panel metric-card">
+            <div class="metric-top">
+              <span class="metric-title">Consejeros Activos</span>
+              <div class="metric-icon" style="color:var(--purple);">👥</div>
+            </div>
+            <div class="metric-val" id="metric-advisors">3 / 3</div>
+            <div class="metric-detail">Capacidad de plan al 100%</div>
+          </div>
+        </div>
+
+        <!-- Juntas Recientes & Agendadas -->
+        <div style="margin-bottom: 2.5rem;">
+          <h3 style="font-size: 1.3rem; margin-bottom: 1rem;">Sesiones de Consejo de Administración</h3>
+          <div id="meetings-cards-container">
+            <!-- Dynamic meeting cards will render here -->
+          </div>
+        </div>
+
+        <!-- Matriz de Compromisos (Agente Auditor) -->
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+            <div>
+              <h3 style="font-size: 1.3rem;">Matriz de Compromisos y Tareas (Agente Auditor)</h3>
+              <p style="font-size:0.85rem; color:var(--text-muted);">Actualizado automáticamente desde las minutas de Google Meet.</p>
+            </div>
+          </div>
+
+          <div class="glass-panel table-responsive">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Acción / Compromiso Estratégico</th>
+                  <th>Responsable</th>
+                  <th>Impacto</th>
+                  <th>Fecha Límite</th>
+                  <th>Estatus (Auditor)</th>
+                </tr>
+              </thead>
+              <tbody id="commitments-table-body">
+                <!-- Dynamic tasks render here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 3: PORTAL DE ALTOS DIRECTIVOS (RECLUTAMIENTO & HITOS)
+       ========================================================================= -->
+  <section id="view-advisors" class="view-section">
+    <div class="container" style="padding: 3rem 1.5rem;">
+      <div class="section-title-wrap">
+        <div class="badge badge-gold" style="margin-bottom: 0.5rem;">RED DE ALTOS DIRECTIVOS C-SUITE</div>
+        <h2 class="section-title">Consejeros Asignados & Programa de Reconocimiento</h2>
+        <p class="section-subtitle">Gestión de mentores Pro-Bono y remunerados, emisión de certificados y publicaciones automáticas en LinkedIn.</p>
+      </div>
+
+      <!-- Advisors Cards Grid -->
+      <div id="advisors-grid-container" class="agent-grid" style="margin-bottom: 3.5rem;">
+        <!-- Dynamic advisor cards -->
+      </div>
+
+      <!-- Issued Certificates Section -->
+      <div>
+        <h3 style="font-size: 1.4rem; margin-bottom: 1rem;">
+          🏆 Certificados de Liderazgo Social Emitidos (Hito de 5 Asesorías)
+        </h3>
+        <div id="certificates-list-container">
+          <!-- Dynamic certificates list -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 4: LIVE MEETING SIMULATION ROOM (FLUJO B)
+       ========================================================================= -->
+  <section id="view-live-meeting" class="view-section">
+    <div class="container" style="padding: 2rem 1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+        <div>
+          <div class="badge badge-rose" style="margin-bottom:0.35rem;">
+            <span class="pulse-dot rose"></span> EN VIVO - GOOGLE MEET CONECTADO
+          </div>
+          <h2 style="font-size:1.6rem;">Sesión Ordinaria de Consejo de Administración</h2>
+        </div>
+        <button class="btn btn-gold" onclick="ConsejosApp.finishMeetingAndTriggerFlowB()">
+          🔴 Finalizar Junta y Disparar Flujo B (Minuta con IA)
+        </button>
+      </div>
+
+      <div class="meeting-live-container">
+        <!-- Video Grid Simulation -->
+        <div class="meeting-video-grid">
+          <div class="video-tile speaking">
+            <div class="avatar-bubble">RG</div>
+            <div class="tile-name">
+              <span class="pulse-dot"></span> Lic. Roberto Garza Sada (CFO)
+            </div>
+          </div>
+          <div class="video-tile">
+            <div class="avatar-bubble" style="background:linear-gradient(135deg, #7c3aed, #db2777);">VM</div>
+            <div class="tile-name">Dra. Valeria Montesinos (Tech)</div>
+          </div>
+          <div class="video-tile">
+            <div class="avatar-bubble" style="background:linear-gradient(135deg, #059669, #10b981);">AB</div>
+            <div class="tile-name">Mtro. Alejandro Bañuelos (Gov)</div>
+          </div>
+          <div class="video-tile">
+            <div class="avatar-bubble" style="background:linear-gradient(135deg, #d97706, #f59e0b);">DG</div>
+            <div class="tile-name">Director General (PYME)</div>
+          </div>
+        </div>
+
+        <!-- AI Sidebar Transcript -->
+        <div class="meeting-ai-sidebar">
+          <div class="ai-sidebar-header">
+            <strong style="font-size:0.9rem;">Transcripción Activa (Whisper / Meet)</strong>
+            <span class="badge badge-green">En Línea</span>
+          </div>
+          <div id="live-transcript-stream" class="transcript-stream">
+            <!-- Transcript stream injects here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 5: VISOR DE MINUTA FORMAL EJECUTIVA Y PDF
+       ========================================================================= -->
+  <section id="view-minute-view" class="view-section">
+    <div class="container" style="padding: 2.5rem 1.5rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;" class="no-print">
+        <div>
+          <button class="btn btn-outline btn-sm" onclick="ConsejosApp.navigate('dashboard')">
+            ← Volver al Tablero
+          </button>
+        </div>
+        <div style="display:flex; gap:0.75rem;">
+          <button class="btn btn-gold" onclick="ConsejosApp.printMinutePDF()">
+            🖨 Imprimir / Guardar como PDF
+          </button>
+        </div>
+      </div>
+
+      <div id="minute-content-render">
+        <!-- Rendered Minute HTML injects here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 6: MULTI-AGENT ORCHESTRATION LAB
+       ========================================================================= -->
+  <section id="view-agents-lab" class="view-section">
+    <div class="container" style="padding: 3rem 1.5rem;">
+      <div class="section-title-wrap">
+        <div class="badge badge-blue" style="margin-bottom: 0.5rem;">ARQUITECTURA Y LOGS EN VIVO</div>
+        <h2 class="section-title">Laboratorio de Orquestación Multi-Agente</h2>
+        <p class="section-subtitle">Visualización del flujo de trabajo, prompts del sistema y eventos de comunicación entre agentes.</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1.5rem; margin-bottom:2rem;">
+        <div class="glass-panel" style="padding:1.5rem;">
+          <h4 style="color:var(--gold-light); margin-bottom:0.5rem;">1. Agente Reclutador (LinkedIn)</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Genera tokens de invitación dinámicos y certifica directivos al alcanzar múltiplos de 5 asesorías.</p>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="ConsejosApp.generateAdvisorInvite('c101')">
+            Probar Generación de Invitación
+          </button>
+        </div>
+
+        <div class="glass-panel" style="padding:1.5rem;">
+          <h4 style="color:#93c5fd; margin-bottom:0.5rem;">2. Agente Secretario (Minutas)</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Procesa transcripciones de Google Meet, extrae resoluciones de quórum y redacta el acta corporativa.</p>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="ConsejosApp.viewMinute('j-2026-01')">
+            Ver Última Minuta Generada
+          </button>
+        </div>
+
+        <div class="glass-panel" style="padding:1.5rem;">
+          <h4 style="color:#6ee7b7; margin-bottom:0.5rem;">3. Agente Auditor (Dashboard)</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">Sincroniza los compromisos en la base de datos relacional y actualiza indicadores de salud corporativa.</p>
+          <button class="btn btn-outline btn-sm" style="width:100%;" onclick="ConsejosApp.navigate('dashboard')">
+            Auditar Tablero en Tiempo Real
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-panel" style="padding:2rem;">
+        <h4 style="margin-bottom:1rem;">Consola de Eventos del Sistema (Antigravity Event Bus)</h4>
+        <div style="background:#000000; border-radius:var(--radius-sm); padding:1.25rem; font-family:var(--font-mono); font-size:0.8rem; color:#10b981; line-height:1.7; height:240px; overflow-y:auto;">
+          <div>[SYSTEM] Ingestion MCP Server Supabase conectado exitosamente.</div>
+          <div>[AGENT 1] ReclutadorAgent inicializado. Monitoreando consejeros para hitos de 5 asesorías.</div>
+          <div>[AGENT 2] SecretarioAgent en standby para webhooks de Google Meet.</div>
+          <div>[AGENT 3] AuditorAgent sincronizó 3 compromisos activos. Índice de cumplimiento: 100%.</div>
+          <div>[EVENT] Empresa 'Gennera Advisory & Tech' operando bajo Plan GROWTH_3 (3 Consejeros).</div>
+          <div style="color:#93c5fd;">[READY] Ecosistema Consejos Dinámicos 100% operativo.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       MODALS: SCHEDULE MEETING (FLUJO A)
+       ========================================================================= -->
+  <div id="modal-schedule" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:1.3rem;">Agendar Sesión de Consejo (Flujo A)</h3>
+        <button class="modal-close" onclick="ConsejosApp.closeModal('modal-schedule')">✕</button>
+      </div>
+
+      <form onsubmit="ConsejosApp.handleCreateMeeting(event)">
+        <div class="form-group">
+          <label class="form-label">Título de la Sesión:</label>
+          <input type="text" id="meeting-title-input" class="form-input" required placeholder="Ej: 2ª Sesión Ordinaria de Consejo: Finanzas y Crecimiento" value="Sesión Ordinaria de Consejo: Estrategia y Control de Riesgos">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Fecha y Hora Programada:</label>
+          <input type="datetime-local" id="meeting-date-input" class="form-input" required value="2026-09-15T10:00">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Puntos de la Agenda (Orden del Día):</label>
+          <textarea id="meeting-agenda-input" class="form-textarea" placeholder="1. Revisión de flujo de caja&#10;2. Aprobación de nuevo plan comercial&#10;3. Auditoría de compromisos previos">1. Diagnóstico de liquidez y márgenes Q3.
+2. Expansión comercial y adopción de tecnología.
+3. Asignación de compromisos y comités.</textarea>
+        </div>
+
+        <div style="background:rgba(59,130,246,0.08); border:1px solid rgba(59,130,246,0.25); border-radius:var(--radius-sm); padding:1rem; margin-bottom:1.5rem; font-size:0.85rem; color:#bfdbfe;">
+          ℹ Al agendar, se generará nativamente el enlace de <strong>Google Meet</strong> y se enviarán las notificaciones por correo con la agenda a los consejeros asignados.
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+          <button type="button" class="btn btn-outline" onclick="ConsejosApp.closeModal('modal-schedule')">Cancelar</button>
+          <button type="submit" class="btn btn-gold">Confirmar y Generar Meet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DYNAMIC INVITE (AGENT 1) -->
+  <div id="modal-invite" class="modal-overlay">
+    <div class="modal-card" id="modal-invite-content">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
+
+  <!-- MODAL: CERTIFICATE PREVIEW (AGENT 1) -->
+  <div id="modal-certificate" class="modal-overlay">
+    <div class="modal-card" style="max-width:850px;" id="modal-certificate-content">
+      <!-- Injected dynamically -->
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
